@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="puchita.css">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Puchita</title>
+</head>
+<body>
+    <header>
+        <h1>¡Hola, soy Puchita!</h1>
+    </header>
+    <div id="principal">
+    <div id="container">
+        <div id="zonaPuchita" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)">
+        </div>
+        <div id="estado">
+            <br>
+            <div class="row">
+                <div class="col">
+                    <label id="lblHambre">Hambre: </label>
+                </div>
+                <div class="col">
+                    <label id="lblPorcentajeHambre">50% </label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label id="lblSueno">Sueño: </label>
+                </div>
+                <div class="col">
+                    <label id="lblPorcentajeSueno">50% </label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label id="lblSalud">Salud: </label>
+                </div>
+                <div class="col">
+                    <label id="lblPorcentajeSalud">50% </label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label id="lblJuego">Juego: </label>
+                </div>
+                <div class="col">
+                    <label id="lblPorcentajeJuego">50% </label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label id="lblBano">Baño: </label>
+                </div>
+                <div class="col">
+                    <label id="lblPorcentajeBano">50% </label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label id="lblMear">Mear: </label>
+                </div>
+                <div class="col">
+                    <label id="lblPorcentajeMear">50% </label>
+                </div>
+            </div>
+        
+        
+
+    
+        </div>
+    </div>
+   <div id="cositas">
+
+    <!-- COMIDA -->
+    <img
+        id="comida"
+        class="objeto"
+        src="img/carnita.png"
+        draggable="true"
+        ondragstart="dragstartHandler(event)"
+    >
+
+    <!-- CAMA -->
+    <img
+        id="cama"
+        class="objeto"
+        src="img/cama.png"
+        draggable="true"
+        ondragstart="dragstartHandler(event)"
+    >
+
+    <!-- ENFERMO -->
+    <img
+        id="salud"
+        class="objeto"
+        src="img/medicina.png"
+        draggable="true"
+        ondragstart="dragstartHandler(event)"
+    >
+     <!-- BAÑO -->
+    <img
+        id="baño"
+        class="objeto"
+        src="img/banera.png"
+        draggable="true"
+        ondragstart="dragstartHandler(event)"
+    >
+     <!-- MEAR -->
+    <img
+        id="mear"
+        class="objeto"
+        src="img/toilet.png"
+        draggable="true"
+        ondragstart="dragstartHandler(event)"
+    >
+     <!-- JUEGO -->
+    <img
+        id="juego"
+        class="objeto"
+        src="img/juego.png"
+        draggable="true"
+        ondragstart="dragstartHandler(event)"
+    >
+</div>
+</div>
+    
+
+    <script>
+
+
+let hambre = Math.floor(Math.random() * 100);
+let sueno = Math.floor(Math.random() * 100);
+let salud = Math.floor(Math.random() * 100);
+let juego = Math.floor(Math.random() * 100);
+let bano = Math.floor(Math.random() * 100);
+let mear = Math.floor(Math.random() * 100);
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+    document.getElementById("lblPorcentajeHambre").innerHTML =  hambre + "%";
+    document.getElementById("lblPorcentajeSueno").innerHTML = sueno + "%";
+    document.getElementById("lblPorcentajeSalud").innerHTML = salud + "%";
+    document.getElementById("lblPorcentajeJuego").innerHTML = juego + "%";
+    document.getElementById("lblPorcentajeBano").innerHTML = bano + "%";
+    document.getElementById("lblPorcentajeMear").innerHTML = mear + "%";
+});
+
+
+/* INICIA EL DRAG */
+function dragstartHandler(ev){
+    ev.dataTransfer.setData("text", ev.target.id);
+}
+
+/* PERMITE SOLTAR */
+function dragoverHandler(ev){
+    ev.preventDefault();
+}
+
+/* CUANDO SE SUELTA */
+function dropHandler(ev){
+
+    ev.preventDefault();
+
+    const data = ev.dataTransfer.getData("text");
+
+    if(data == "comida" ){
+        hambre -= 10;
+        sueno += 2;
+        mear += 5;
+    }
+
+    if(data == "cama"){
+        sueno -= 15;
+        juego -= 5;
+    }
+
+    if(data == "salud"){
+        salud += 5;
+        hambre -= 1;
+    }
+    if(data == "juego"){
+        juego += 10;
+        bano -= 10;
+        hambre += 10;
+        mear += 5;
+    }
+    if(data == "baño"){
+        bano += 10;
+        salud -= 5;
+        juego -= 5;
+
+    }
+    if(data == "mear"){
+        mear -= 10;
+    }
+
+    actualizarLabels();
+    actualizarImg();
+}
+
+/* ACTUALIZA TEXTO */
+function actualizarLabels(){
+
+
+    if(hambre < 0){
+        hambre = 0;
+    }
+    if(sueno < 0){
+        sueno = 0;
+    }
+    if(salud < 0){
+        salud = 0;
+    }
+    if(juego < 0){
+        juego = 0;
+    }
+    if(bano < 0){
+        bano = 0;
+    }
+    if(mear < 0){
+        mear = 0;
+    }
+    if(hambre > 100){
+        hambre = 100;
+    }
+    if(sueno > 100){
+        sueno = 100;
+    }
+    if(salud > 100){
+        salud = 100;
+    }
+    if(juego > 100){
+        juego = 100;
+    }
+    if(bano > 100){
+        bano = 100;
+    }
+    if(mear > 100){
+        mear = 100;
+    }
+    document.getElementById("lblPorcentajeHambre").innerHTML =
+         hambre + "%";
+
+    document.getElementById("lblPorcentajeSueno").innerHTML =
+        sueno + "%";
+    document.getElementById("lblPorcentajeSalud").innerHTML =
+        salud + "%";
+    document.getElementById("lblPorcentajeJuego").innerHTML =
+        juego + "%";
+    document.getElementById("lblPorcentajeBano").innerHTML =
+        bano + "%";
+    document.getElementById("lblPorcentajeMear").innerHTML =
+        mear + "%";
+}
+
+/* ACTUALIZA TAMAGOTCHI */
+function actualizarImg(){
+    if( 90 > hambre >= 80){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pEnojada.png')";
+    }
+    if(hambre >= 90){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pTroste.png')";
+    }
+    if(sueno >= 90){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pDormida.png')";
+    }
+    if( 90 > sueno >= 80){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pSuenito.png')";
+    }
+    if(salud <= 20){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pEnferma.png')";
+    }
+    if(juego >= 80){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pFeliz.png')";
+    }
+    if(juego <= 20){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pAburrida.png')";
+    }
+    if(20 < bano < 90){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pNormal.png')";
+    }
+    if(bano >= 90){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pBanada.png')";
+    }
+     if(bano <= 20){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pSucia.png')";
+    }
+    if(mear >= 80){
+        document.getElementById("zonaPuchita").style.backgroundImage ="url('img/pMeona.png')";
+    }
+}
+</script>
+</body>
+</html>
+                     

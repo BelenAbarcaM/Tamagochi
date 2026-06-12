@@ -1,0 +1,133 @@
+@font-face {
+    font-family: 'Minecraft';
+    src: url('fuentes/Minercraftory.ttf') format(truetype);
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #e8f5e9, #d8f3dc);
+    background-image: url("img/fondo.png");
+    background-size: cover;
+    opacity: 0.95;
+}
+
+h1{
+    background: linear-gradient(145deg, #95d5b2, #b7e4c7);
+    height: 100px;
+    width: 90%;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    margin: 0 auto;
+    font-family: Minecraft, sans-serif;
+    font-size: 100px;
+    text-align: center;
+    color: #1b4332;
+    line-height: 100px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    
+}
+#container{
+display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#principal{
+    height: 900px;
+    width: 80%;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 25px;
+    background-color: #1b4332;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+#zonaPuchita{
+    background: linear-gradient(145deg, #b7e4c7, #d8f3dc);
+    border: 4px solid #74c69d;
+    border-radius: 25px;
+    width: 900px;
+    height: 700px;
+    margin-left: 50px;
+    text-align: center;
+    font-family: Minecraft, sans-serif;
+    font-size: 26px;
+    color: #d8f3dc;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2),
+                inset 0 0 15px rgba(255,255,255,0.4);
+    transition: transform 0.15s ease;
+
+    background-image: url("img/pNormal.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+#zonaPuchita:hover{
+    transform: scale(1.01);
+}
+
+
+
+#estado{
+    background: linear-gradient(145deg, #b7e4c7, #d8f3dc);
+    border: 4px solid #74c69d;
+    border-radius: 25px;
+    width: 400px;
+    height: 700px;
+    margin-right: 50px;
+    text-align: center;
+    font-family: Minecraft, sans-serif;
+    font-size: 36px;
+    /*display: flex;
+    flex-direction: column;*/
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2), inset 0 0 15px rgba(255,255,255,0.4);     
+    transition: transform 0.15s ease;
+}
+#estado:hover{
+    transform: scale(1.01);
+}
+
+#estado label, #zonaPuchita label{
+    background-color: #95d5b2;
+    /*margin: 10px 20px;*/
+    padding: 10px;
+    border-radius: 8px;
+    color: #1b4332;
+    transition: transform 0.15s ease;
+}
+.row{
+    margin-left: 80px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+#estado p:hover{
+    transform: scale(1.01);
+}
+#cositas{
+    margin-top: 50px;
+    background: linear-gradient(145deg, #b7e4c7, #d8f3dc);
+    border: 4px solid #74c69d;
+    border-radius: 25px;
+    width: 900px;
+    height: 120px;
+    margin-left: 50px;
+    text-align: center;
+    font-family: Minecraft, sans-serif;
+    font-size: 36px;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2), inset 0 0 15px rgba(255,255,255,0.4);     
+    transition: transform 0.15s ease;
+}
+
+.objeto{
+    width: 90px;
+    height: 90px;
+    margin: 10px;
+    cursor: grab;
+}
+
+.objeto:active{
+    cursor: grabbing;
+}
